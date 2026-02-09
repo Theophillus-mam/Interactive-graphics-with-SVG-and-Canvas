@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphics & Interactive Content - PA Tasks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Graphics & Interactive Content Assignment</h1>
+        <p>Tasks 1-6: SVG and Canvas Implementations</p>
+    </header>
+
+    <main>
+        <!-- ==================== Task 1: SVG Shapes with Hover & Click ==================== -->
+        <section class="task-container">
+            <h2>Task 1: Interactive SVG Shapes (PA 1001)</h2>
+            <p class="task-description">SVG element with 3 shapes, hover effects, and click alerts</p>
+            <svg id="task1-svg" width="500" height="400" xmlns="http://www.w3.org/2000/svg" class="svg-canvas">
+                <!-- Circle shape -->
+                <circle id="shape-circle" cx="100" cy="100" r="50" class="shape shape-circle" 
+                        fill="#FF6B6B" stroke="#C92A2A" stroke-width="2"/>
+                
+                <!-- Rectangle shape -->
+                <rect id="shape-rect" x="250" y="50" width="120" height="100" class="shape shape-rect" 
+                      fill="#4ECDC4" stroke="#0A8B7E" stroke-width="2"/>
+                
+                <!-- Polygon (Triangle) shape -->
+                <polygon id="shape-polygon" points="100,250 200,300 0,300" class="shape shape-polygon" 
+                         fill="#FFE66D" stroke="#B89D00" stroke-width="2"/>
+            </svg>
+        </section>
+
+        <!-- ==================== Task 2: Canvas Complex Shape ==================== -->
+        <section class="task-container">
+            <h2>Task 2: Canvas Complex Shape - Sun Pattern (PA 1002)</h2>
+            <p class="task-description">Canvas with complex shape using multiple drawing functions</p>
+            <canvas id="task2-canvas" width="600" height="400" class="canvas-element"></canvas>
+        </section>
+
+        <!-- ==================== Task 3: SVG Venue Map ==================== -->
+        <section class="task-container">
+            <h2>Task 3: Interactive SVG Venue Map (PA 1003)</h2>
+            <p class="task-description">Venue map with 4 sections and interactive highlights</p>
+            <svg id="task3-svg" width="600" height="400" xmlns="http://www.w3.org/2000/svg" class="svg-canvas">
+                <!-- Stage -->
+                <rect id="venue-stage" class="venue-section" x="200" y="20" width="200" height="60" 
+                      fill="#FF6B9D" stroke="#C41E3A" stroke-width="2" data-name="Stage" data-capacity="500"/>
+                
+                <!-- VIP Seating -->
+                <rect id="venue-vip" class="venue-section" x="50" y="120" width="120" height="100" 
+                      fill="#95E1D3" stroke="#38ADA9" stroke-width="2" data-name="VIP Seating" data-capacity="200"/>
+                
+                <!-- General Seating Left -->
+                <rect id="venue-left" class="venue-section" x="200" y="120" width="100" height="120" 
+                      fill="#FECCB1" stroke="#FF9F43" stroke-width="2" data-name="General Seating (Left)" data-capacity="300"/>
+                
+                <!-- General Seating Right -->
+                <rect id="venue-right" class="venue-section" x="330" y="120" width="100" height="120" 
+                      fill="#DDA15E" stroke="#BC6C25" stroke-width="2" data-name="General Seating (Right)" data-capacity="300"/>
+                
+                <!-- Entrance -->
+                <circle id="venue-entrance" class="venue-section" cx="450" cy="300" r="30" 
+                        fill="#C9ADA7" stroke="#6A4C93" stroke-width="2" data-name="Entrance" data-capacity="N/A"/>
+            </svg>
+            <div id="venue-info" class="info-box" style="display:none;">
+                <p id="venue-info-text"></p>
+            </div>
+        </section>
+
+        <!-- ==================== Task 4: Canvas Speaker Badge ==================== -->
+        <section class="task-container">
+            <h2>Task 4: Canvas Speaker Badge (PA 1004)</h2>
+            <p class="task-description">Dynamically generated speaker badge using Canvas</p>
+            <div class="badge-controls">
+                <input type="text" id="speaker-name-input" placeholder="Enter speaker name" value="John Doe">
+                <input type="text" id="speaker-role-input" placeholder="Enter role" value="Web Developer">
+                <button id="generate-badge-btn">Generate Badge</button>
+            </div>
+            <canvas id="task4-canvas" width="400" height="500" class="canvas-element"></canvas>
+        </section>
+
+        <!-- ==================== Task 5: SVG Interactive Chart ==================== -->
+        <section class="task-container">
+            <h2>Task 5: SVG Interactive Bar Chart (PA 1005)</h2>
+            <p class="task-description">Interactive bar chart with hover and click details</p>
+            <svg id="task5-svg" width="600" height="400" xmlns="http://www.w3.org/2000/svg" class="svg-canvas">
+                <!-- Y-axis labels -->
+                <text x="30" y="25" text-anchor="end" class="chart-label">100</text>
+                <text x="30" y="125" text-anchor="end" class="chart-label">75</text>
+                <text x="30" y="225" text-anchor="end" class="chart-label">50</text>
+                <text x="30" y="325" text-anchor="end" class="chart-label">25</text>
+                <text x="30" y="385" text-anchor="end" class="chart-label">0</text>
+                
+                <!-- Axes -->
+                <line x1="40" y1="20" x2="40" y2="360" stroke="#333" stroke-width="2"/>
+                <line x1="40" y1="360" x2="580" y2="360" stroke="#333" stroke-width="2"/>
+                
+                <!-- Bar 1: JavaScript -->
+                <rect id="chart-bar-1" class="chart-bar" x="70" y="100" width="60" height="260" 
+                      fill="#FF6B6B" data-label="JavaScript" data-value="85"/>
+                <text x="100" y="375" text-anchor="middle" class="chart-label">JavaScript</text>
+                
+                <!-- Bar 2: Python -->
+                <rect id="chart-bar-2" class="chart-bar" x="150" y="180" width="60" height="180" 
+                      fill="#4ECDC4" data-label="Python" data-value="65"/>
+                <text x="180" y="375" text-anchor="middle" class="chart-label">Python</text>
+                
+                <!-- Bar 3: React -->
+                <rect id="chart-bar-3" class="chart-bar" x="230" y="60" width="60" height="300" 
+                      fill="#FFE66D" data-label="React" data-value="95"/>
+                <text x="260" y="375" text-anchor="middle" class="chart-label">React</text>
+                
+                <!-- Bar 4: Java -->
+                <rect id="chart-bar-4" class="chart-bar" x="310" y="140" width="60" height="220" 
+                      fill="#95E1D3" data-label="Java" data-value="75"/>
+                <text x="340" y="375" text-anchor="middle" class="chart-label">Java</text>
+                
+                <!-- Bar 5: CSS -->
+                <rect id="chart-bar-5" class="chart-bar" x="390" y="120" width="60" height="240" 
+                      fill="#C06C84" data-label="CSS" data-value="80"/>
+                <text x="420" y="375" text-anchor="middle" class="chart-label">CSS</text>
+                
+                <!-- Bar 6: TypeScript -->
+                <rect id="chart-bar-6" class="chart-bar" x="470" y="200" width="60" height="160" 
+                      fill="#6A4C93" data-label="TypeScript" data-value="55"/>
+                <text x="500" y="375" text-anchor="middle" class="chart-label">TypeScript</text>
+            </svg>
+            <div id="chart-info" class="info-box" style="display:none;">
+                <p id="chart-info-text"></p>
+            </div>
+        </section>
+
+        <!-- ==================== Task 6: Canvas Dynamic Animation ==================== -->
+        <section class="task-container">
+            <h2>Task 6: Canvas Dynamic Pattern & Animation (PA 1006)</h2>
+            <p class="task-description">Animated pattern with interactive color change</p>
+            <div class="animation-controls">
+                <button id="toggle-animation-btn">Start Animation</button>
+                <button id="change-color-btn">Change Colors</button>
+                <button id="clear-animation-btn">Reset</button>
+            </div>
+            <canvas id="task6-canvas" width="700" height="400" class="canvas-element"></canvas>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
